@@ -1,0 +1,21 @@
+# Default deny, including all subdirectories and local data.
+*
+!/.gitignore
+!/AGENTS.md
+!/PROJECT_STATUS.md
+!/CHANGELOG.md
+!/TODO.md
+!/baseline_history.py
+!/engine.py
+!/report.py
+!/reporting.py
+!/requirements.txt
+!/START.bat
+!/.gitattributes
+!/studio.py
+!/baseline_store.py
+!/README.txt
+!/config.example.json
+!/storage.py
+!/verify_env.py
+!/test_studio.py
