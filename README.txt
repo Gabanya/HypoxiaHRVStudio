@@ -1,10 +1,32 @@
 Hypoxia & HRV Studio V0.9.2
+
+Launcher v1.0 | Development | Windows x64, Python 3.12.10
+Use the existing .venv-dev. START.bat --full is required before first use and after
+a configuration change or failed check. START.bat --check tests the last full
+marker, exact versions and local imports. START.bat opens studio.py in a separate
+process. Unlike the old isolated startup, normal Python startup rules apply.
+Use a trusted shell without PYTHONHOME or PYTHONPATH overrides. LAUNCHER_PYTHON
+can select a trusted python.exe in that shell. START never installs packages.
+SETUP.bat only verifies an existing environment. Do not create a replacement
+without separate authorization. START_legacy.bat calls verify_env_legacy.py.
+The legacy marker is independent and cannot replace a Launcher full check.
+
+Local launcher_config.json is excluded from Git. Recreate it as UTF-8 if needed.
+{
+ "environment": ".venv-dev", "python": "3.12.10", "architecture": "win-amd64",
+ "requirements": "requirements.txt", "entry": "studio.py", "installer": "pip",
+ "allowed_helpers": ["pip"],
+ "imports": ["bleak","contourpy","cycler","fontTools","kiwisolver","matplotlib","mutagen","narwhals","numpy","packaging","PIL","plotly","pygame","pyparsing","dateutil","scipy","typing_extensions","tzdata","winrt.runtime","winrt.windows.devices.bluetooth","winrt.windows.devices.bluetooth.advertisement","winrt.windows.devices.bluetooth.genericattributeprofile","winrt.windows.devices.enumeration","winrt.windows.devices.radios","winrt.windows.foundation","winrt.windows.foundation.collections","winrt.windows.storage.streams","mutagen.mp3"]
+}
+
+Use synthetic data only in the isolated .test-data workspace. Do not connect
+real devices during tests. Keep personal measurements and credentials outside
+Development. The user-specific config.local.json is separate from the launcher
+profile. Missing or invalid settings fall back to local development storage.
+The original .venv is a recovery copy. Do not remove it or run legacy setup.
+
 Windows, Python 3.12.10 x64. START.bat verifies the local environment offline.
-Setup: python -m venv .venv-dev then .venv-dev\Scripts\python.exe -m pip install -r requirements.txt
-START.bat --check tests versions and imports. START.bat --full also verifies hashed package files inside site-packages and runs pip check.
-Manual repair: close Studio, find the reported package's exact pin in requirements.txt, then replace PACKAGE==VERSION below with that pin.
-.venv-dev\Scripts\python.exe -m pip install --no-deps --force-reinstall "PACKAGE==VERSION"
-Run START.bat --full again. No automatic installation occurs.
+For repairs use only approved versions from verified wheels. Back up affected files first.
 Development uses .test-data only. Choose folders and audio inside it. Folder selection lasts for this session.
 Optional config.local.json follows config.example.json. The development field is a relative subfolder. Only a separate Stable directory uses absolute stable paths. Never publish local config.
 Connect Airvana, Start session, Stop session, Save CSV. HTML report: choose saved CSV or Cancel to use current rows, then select output HTML. Plotly is embedded for offline viewing.
@@ -18,7 +40,7 @@ V0.5: CSV/HTML timestamp names, configurable persistent folder, six-color SpO2 c
 V0.5.1: integer elapsed phase counter; ANS explains uncertainty and shows relative RMSSD/pulse during guided breathing when valid. No autonomic classification during guided breathing or low SpO2.
 
 V0.6
-Dark UI and HTML report; live 120-second normalized PRV spectrum (peak = 1, not a coherence score). Start session, optionally use saved personal baseline or record five quiet minutes and Set baseline. Stop & Save stops audio and guide and saves the complete CSV. Personal baseline is stored locally in personal_baseline.json next to studio.py; copy this file when migrating versions. The ANS classification remains experimental and conservative during guided breathing and desaturation. Windows BLE/audio testing is still required.
+Dark UI and HTML report; live 120-second normalized PRV spectrum (peak = 1, not a coherence score). Start session, optionally use saved personal baseline or record five quiet minutes and Set baseline. Stop & Save stops audio and guide and saves the complete CSV. Development baseline data belongs only in the isolated test storage. The ANS classification remains experimental and conservative during guided breathing and desaturation. Windows BLE/audio testing is still required.
 
 
 V0.7.1: Reporting table dark row backgrounds, readable selection, larger colored totals and two decimal daily averages; dark notebook tabs. No changes to measurement calculations or default folder.

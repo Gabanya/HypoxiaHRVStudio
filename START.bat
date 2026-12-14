@@ -1,14 +1,14 @@
 @echo off
 setlocal
 cd /d "%~dp0" || exit /b 1
-set "PY=.venv-dev\Scripts\python.exe"
-if not exist "%PY%" goto fail
-set "MODE=--start"
-if /i "%~1"=="--check" set "MODE=--check"
-if /i "%~1"=="--full" set "MODE=--full"
-"%PY%" -I -B verify_env.py %MODE% || goto fail
-exit /b 0
-:fail
-echo Check Python 3.12.10 and requirements.txt - see README.txt
-if "%~1"=="" pause
-exit /b 1
+if not "%~2"=="" goto usage
+set "MODE=start"
+if "%~1"=="" goto run
+if /i "%~1"=="--check" (set "MODE=check") else if /i "%~1"=="--full" (set "MODE=full") else goto usage
+:run
+if not defined LAUNCHER_PYTHON set "LAUNCHER_PYTHON=python"
+"%LAUNCHER_PYTHON%" -I -S -B verify_env.py %MODE%
+exit /b %errorlevel%
+:usage
+echo START.bat [--check ^| --full]
+exit /b 2

@@ -19,3 +19,7 @@
 !/storage.py
 !/verify_env.py
 !/test_studio.py
+
+!/SETUP.bat
+!/START_legacy.bat
+!/verify_env_legacy.py

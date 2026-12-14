@@ -1,5 +1,11 @@
 # Változásnapló
 
+## 2026-12-14 – V0.9.2, Launcher v1.0
+
+- Négy azonos verziójú csomag célzott újratelepítése, 13 parancsindító RECORD-egyezésének helyreállítása és ellenőrzött helyi mentés.
+- A központi indító bevezetése .venv-dev profillal. Az előző indítópár és a régi .venv megmaradt. Az elkülönített szintetikus tesztek sikerültek. Az algoritmusok, a GUI és az alkalmazás verziója változatlanok.
+
+
 ## 2026-12-13 – V0.9.2 indításellenőrzés
 
 - Az indító a verziók mellett az importokat és a modulok helyét is ellenőrzi. Sikertelen ellenőrzéskor a felület nem indul el.
